@@ -1,6 +1,8 @@
-# OpenEDA Skill
+# OpenEDA Nexus
 
 面向 Codex 等支持 Agent Skills 的工具，探索嘉立创 EDA、机械 CAD 与二维工程图之间的协同工作流。
+
+技能标识暂定为 `openeda-nexus`。Nexus 表示连接枢纽，体现电子设计、机械结构与工程图之间的协作。
 
 **当前状态：项目刚启动，仍处于方案与环境准备阶段，尚无可运行的 Skill 或已验证的跨软件工作流。** 功能范围和参赛赛道尚未最终确定。
 
