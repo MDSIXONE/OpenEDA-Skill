@@ -1,0 +1,23 @@
+# Local environments, caches, and generated output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+artifacts/
+dist/
+build/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+
+# External projects are managed outside this repository
+third_party/
+vendor/
+.agents/skills/easyeda-api/
+.agents/skills/easyeda-cli/
+.agents/skills/omnicad-skill/
+.agents/skills/solidworks-mechanical/
