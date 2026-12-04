@@ -17,7 +17,7 @@ build/
 # External projects are managed outside this repository
 third_party/
 vendor/
-.agents/skills/easyeda-api/
-.agents/skills/easyeda-cli/
-.agents/skills/omnicad-skill/
-.agents/skills/solidworks-mechanical/
+.agents/skills/easyeda-api
+.agents/skills/easyeda-cli
+.agents/skills/omnicad-skill
+.agents/skills/solidworks-mechanical
