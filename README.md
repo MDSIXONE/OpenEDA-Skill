@@ -4,7 +4,7 @@
 
 技能标识暂定为 `openeda-nexus`。Nexus 表示连接枢纽，体现电子设计、机械结构与工程图之间的协作。
 
-**当前状态：已实现开源广场项目搜索。** 跨软件协同工作流尚未实现，项目整体范围和参赛赛道尚未最终确定。
+**当前状态：已实现开源广场项目搜索和详情读取。** 跨软件协同工作流尚未实现，项目整体范围和参赛赛道尚未最终确定。
 
 ## 搜索开源广场
 
@@ -19,6 +19,25 @@ python skills/openeda-nexus/scripts/search_oshwhub.py openeda-nexus-no-such-proj
 前两例预期分别返回包含匹配项目的第一页、第二页；第三例预期返回空列表。实际结果随平台数据变化。`--sort` 支持 `relevance`、`views`、`like`、`collect` 和 `new`；可用 `--help` 查看用法。失败时错误输出到 stderr，退出码非零。
 
 该功能调用搜索网页使用的站内接口，匿名访问已实测；接口未发现公开稳定性承诺，可能变化。结果包含名称、链接、简介、作者和页面信息，但不能证明电路正确、许可证或工程文件是否可用；后两项为 `null`，需要查看项目详情核实。Skill 使用说明见 [SKILL.md](skills/openeda-nexus/SKILL.md)。将 `skills/openeda-nexus/` 整个目录放入所用 Agent 的技能目录即可使用。
+
+## 读取项目详情
+
+传入项目链接、`作者/项目` 路径，或搜索结果里的 `id`。
+
+```powershell
+python skills/openeda-nexus/scripts/project_detail.py https://oshwhub.com/caisheng/tp4056-chong-dian-qi
+python skills/openeda-nexus/scripts/project_detail.py https://oshwhub.com/esp-college/esp-ths
+python skills/openeda-nexus/scripts/project_detail.py https://oshwhub.com/eda_hadquverb/cpt4054-c-22x17
+```
+
+实测这三个案例分别返回 MIT、GPL 3.0、CC BY-NC-SA 4.0。三者均有原理图、PCB 和 BOM。第一个项目列有 Gerber 附件，第二个项目列有 STL 附件。第一个项目的标题提到 TP4056，BOM 的 U1 列为 TC4056A。如果需求限定精确料号，应把这个差异列入筛选结果。结果由平台实时提供。
+
+- `license` 记录项目页面标注的协议和转载提示。
+- `engineering_files` 提供站内编辑器入口和附件清单。`editable_source_attachment_status` 为 `listed`、`not_listed` 或 `unknown`，依据附件文件名识别可编辑的 EDA 格式。普通压缩包的内容未知。`editable_download_verified` 为 `null`，表示没有验证下载或导出。站内下载控件要求登录。
+- `circuit` 提供作者简介、说明、原理图与 PCB 预览链接，以及 BOM 中的名称、位号、封装、数量和已有料号。说明最多 7000 字符，每组 BOM 最多 30 行，超出时会标记截断。
+- `sources` 保留资料来源。专业版预览接口失败时仍返回项目详情，并在 `warnings` 中指出缺失资料。
+
+详情读取与搜索一样使用网站自身的接口。参考选型时，可用说明和 BOM 对照目标型号、接口和功能，再结合协议和资料可获取情况作判断。
 
 ## 初步方向
 
@@ -42,6 +61,7 @@ python skills/openeda-nexus/scripts/search_oshwhub.py openeda-nexus-no-such-proj
 | --- | --- |
 | 确定项目范围、输入输出和可量化验收标准 | 待完成 |
 | 搜索开源广场公开工程 | 已实现；中英文关键词、分页与空结果已实测 |
+| 核对公开工程的协议、附件和电路资料 | 已实现；标准版和专业版已实测 |
 | 接入嘉立创 EDA CLI 或 `.eprj3` 工程 | 待实现、待验证 |
 | 实现跨软件数据交接与变更复核 | 待实现、待验证 |
 | 准备至少三个可运行案例及复现说明 | 搜索命令示例已提供；完整设计工作流案例待完成 |
