@@ -4,7 +4,21 @@
 
 技能标识暂定为 `openeda-nexus`。Nexus 表示连接枢纽，体现电子设计、机械结构与工程图之间的协作。
 
-**当前状态：项目刚启动，仍处于方案与环境准备阶段，尚无可运行的 Skill 或已验证的跨软件工作流。** 功能范围和参赛赛道尚未最终确定。
+**当前状态：已实现开源广场项目搜索。** 跨软件协同工作流尚未实现，项目整体范围和参赛赛道尚未最终确定。
+
+## 搜索开源广场
+
+需要 Python 3.8 或以上及网络连接，不需要安装第三方 Python 包。运行以下命令可获得 JSON 项目列表：
+
+```powershell
+python skills/openeda-nexus/scripts/search_oshwhub.py TP4056 --page-size 2
+python skills/openeda-nexus/scripts/search_oshwhub.py 温湿度 --page 2 --page-size 2
+python skills/openeda-nexus/scripts/search_oshwhub.py openeda-nexus-no-such-project-zq987654 --page-size 2
+```
+
+前两例预期分别返回包含匹配项目的第一页、第二页；第三例预期返回空列表。实际结果随平台数据变化。`--sort` 支持 `relevance`、`views`、`like`、`collect` 和 `new`；可用 `--help` 查看用法。失败时错误输出到 stderr，退出码非零。
+
+该功能调用搜索网页使用的站内接口，匿名访问已实测；接口未发现公开稳定性承诺，可能变化。结果包含名称、链接、简介、作者和页面信息，但不能证明电路正确、许可证或工程文件是否可用；后两项为 `null`，需要查看项目详情核实。Skill 使用说明见 [SKILL.md](skills/openeda-nexus/SKILL.md)。将 `skills/openeda-nexus/` 整个目录放入所用 Agent 的技能目录即可使用。
 
 ## 初步方向
 
@@ -27,12 +41,13 @@
 | 目标 | 当前状态 |
 | --- | --- |
 | 确定项目范围、输入输出和可量化验收标准 | 待完成 |
+| 搜索开源广场公开工程 | 已实现；中英文关键词、分页与空结果已实测 |
 | 接入嘉立创 EDA CLI 或 `.eprj3` 工程 | 待实现、待验证 |
 | 实现跨软件数据交接与变更复核 | 待实现、待验证 |
-| 准备至少三个可运行案例及复现说明 | 待完成 |
+| 准备至少三个可运行案例及复现说明 | 搜索命令示例已提供；完整设计工作流案例待完成 |
 | 记录模型、软件版本和真实运行证据 | 待完成 |
 
-安装步骤、运行命令、案例预期结果、已知限制和具体验收证据将在功能实现并验证后补充。
+其他功能的安装步骤、案例及验收证据将在实现并验证后补充。
 
 ## 赛事信息
 

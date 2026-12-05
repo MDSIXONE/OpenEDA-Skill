@@ -21,3 +21,4 @@ vendor/
 .agents/skills/easyeda-cli
 .agents/skills/omnicad-skill
 .agents/skills/solidworks-mechanical
+.agents/skills/openeda-nexus
